@@ -20,6 +20,15 @@ return {
 			transparent = true,
 		},
 	},
+	{
+		"stevearc/aerial.nvim",
+		opts = {
+			backends = {
+				default = { "treesitter", "lsp" },
+				markdown = { "markdown" },
+			},
+		},
+	},
 	-- {
 	-- 	"LazyVim/LazyVim",
 	-- 	opts = {
