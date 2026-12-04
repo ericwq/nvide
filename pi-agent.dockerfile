@@ -174,7 +174,8 @@ RUN mkdir -p ${NONO_PROFILE} && chown -R ide:develop ${NONO_PROFILE}
 COPY --chown=ide:develop ./pi/pi-mono.json  ${NONO_PROFILE}/pi-mono.json
 COPY --chown=ide:develop ./pi/AGENTS.md     ${HOME}/.pi/agent/AGENTS.md
 COPY --chown=ide:develop ./pi/models.json   ${HOME}/.pi/agent/models.json
-
+COPY --chown=ide:develop ./pi/.mermaid-puppeteer-config.json \
+  ${HOME}/.cache/puppeteer/.mermaid-puppeteer-config.json
 # setup LANG
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8

@@ -318,6 +318,8 @@ RUN mkdir -p "$NONO_PROFILE"
 COPY --chown=ide:develop ./pi/pi-mono.json  $NONO_PROFILE/pi-mono.json
 COPY --chown=ide:develop ./pi/AGENTS.md     ${HOME}/.pi/agent/AGENTS.md
 COPY --chown=ide:develop ./pi/models.json   ${HOME}/.pi/agent/models.json
+COPY --chown=ide:develop ./pi/.mermaid-puppeteer-config.json \
+  ${HOME}/.cache/puppeteer/.mermaid-puppeteer-config.json
 
 # LAZYVIM_REF 只能是分支（starter 仓库无 release tag；--depth 1 也不支持裸 commit SHA）
 RUN git clone --depth 1 --branch "$LAZYVIM_REF" https://github.com/LazyVim/starter "$HOME/.config/nvim"

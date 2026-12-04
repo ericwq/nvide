@@ -24,7 +24,8 @@
       "$HOME/.rustup/",
       "$HOME/.npm-global/",
       "/go/",
-      "/dev/shm"
+      "/dev/shm",
+      "$HOME/.cache/puppeteer"
     ],
     "read": [
       "/opt/pyvenv/",
@@ -36,8 +37,7 @@
       "/opt/maven/",
       "/opt/gradle/",
       "/usr/libexec/gcc/",
-      "/usr/include/",
-      "$HOME/.cache/puppeteer"
+      "/usr/include/"
     ],
     "allow_file": [
       "/opt/pyvenv/pyvenv.cfg"
