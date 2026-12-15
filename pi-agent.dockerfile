@@ -31,6 +31,7 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   python3-pip \
   python3-lxml \
   python3-venv \
+  python3-openpyxl \
   openjdk-21-jdk-headless \
   openjdk-17-jdk-headless \
   maven \

@@ -76,7 +76,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   clang clangd build-essential pkg-config libssl-dev \
   lua5.4 luarocks ripgrep fd-find fzf sudo \
   python3 python3-pynvim python3-pip python3-venv python3-lxml python3-docx poppler-utils \
-  python-is-python3 \
+  python-is-python3 python3-openpyxl \
   lazygit fish \
   tzdata && \
   # Node 取 NodeSource 24.x（与 pi-agent 一致）：仓库自带的是 22.22.1，Node 24 需单独加源安装（npm 随 nodejs 包提供）
