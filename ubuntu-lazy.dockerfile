@@ -302,6 +302,13 @@ RUN curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs -sSf | sh -s -- -
 RUN mkdir -p "$HOME/.local/bin" "$HOME/.m2" "$HOME/.gradle" \
   && ln -sfn "$(command -v fdfind)" "$HOME/.local/bin/fd"
 
+# 安装 owlready2（OWL 2.0 本体编程库，纯 Python，Ubuntu 仓库无 apt 包，只能走 pip）。
+# 用户级安装：落在 ~/.local/lib/python3.x/site-packages，~/.local/bin 已在 PATH，无需额外配置。
+# Ubuntu 26.04 的 python3 带 PEP 668 externally-managed 标记，--user 安装也会被拒，
+# 必须加 --break-system-packages；只影响 pip 的拦截，不会改动 apt 管理的系统包
+RUN pip install --user --break-system-packages owlready2 \
+  && python3 -c 'import owlready2; print("owlready2", owlready2.VERSION)'
+
 # 安装 pi agent（安装脚本只写 $HOME，不需要 root）
 ENV PATH=${HOME}/.pi/agent/bin:${PATH}
 RUN curl -fsSL https://pi.dev/install.sh | sh \

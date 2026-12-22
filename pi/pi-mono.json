@@ -23,6 +23,7 @@
       "$HOME/.cargo/",
       "$HOME/.rustup/",
       "$HOME/.npm-global/",
+      "$HOME/.local/lib/",
       "/go/",
       "/dev/shm",
       "$HOME/.cache/puppeteer"

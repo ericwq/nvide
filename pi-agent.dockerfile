@@ -46,11 +46,14 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
-# 安装 python-docx
+# 安装 python-docx 与 owlready2（OWL 2.0 本体库，纯 Python，Ubuntu 仓库无 apt 包）；
+# 本文件 PATH 首位是 /opt/pyvenv，python3/pip 都是 venv 的，装进 venv 才能被默认 python3 import
+# （venv 内 pip 不受 PEP 668 限制，无需 --break-system-packages；nono 的 pi-mono profile 已允许读 /opt/pyvenv/）
 RUN python3 -m venv /opt/pyvenv
 ENV PATH="/opt/pyvenv/bin:$PATH"
 # hadolint ignore=DL3013
-RUN python3 -m pip install --no-cache-dir python-docx
+RUN python3 -m pip install --no-cache-dir python-docx owlready2 \
+  && python3 -c 'import owlready2; print("owlready2", owlready2.VERSION)'
 
 # 设置 JAVA_HOME
 ARG DEFAULT_JDK=17
